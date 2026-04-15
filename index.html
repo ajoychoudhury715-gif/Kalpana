@@ -921,7 +921,7 @@
       .hero-actions { justify-content: center; }
       .hero-stats { justify-content: center; }
       .hero-image-wrap { order: -1; }
-      .hero-image-frame { width: 360px; height: 440px; }
+      .hero-image-frame { width: 320px; height: 400px; }
       .about-grid { grid-template-columns: 1fr; gap: 40px; }
       .about-image-wrap { order: -1; }
       .about-image-main { height: 400px; }
@@ -934,77 +934,136 @@
       .contact-grid { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: 1fr 1fr; }
     }
+
+    /* ─── TABLET & MOBILE ─────────────────────────── */
     @media (max-width: 768px) {
       .section { padding: 60px 0; }
-      h1 { font-size: clamp(2.4rem, 8vw, 3.5rem); }
-      h2 { font-size: clamp(1.6rem, 6vw, 2.4rem); }
+      h1 { font-size: clamp(2rem, 7vw, 2.8rem); }
+      h2 { font-size: clamp(1.5rem, 5.5vw, 2rem); }
       .nav-links, .nav-cta { display: none; }
       .hamburger { display: flex; }
-      .container { padding: 0 16px; }
-      .hero { min-height: auto; padding: 100px 0 60px; }
-      .hero-grid { gap: 32px; padding: 0; }
-      .hero-image-frame { width: 240px; height: 300px; border-radius: 160px 160px 80px 80px; }
-      .hero-badge { display: none; }
-      .hero-badge2 { display: none; }
-      .hero-stats { flex-wrap: wrap; gap: 16px; padding: 16px 20px; }
-      .stat-num { font-size: 1.6rem; }
-      .stat-label { font-size: .65rem; }
+      .container { padding: 0 20px; }
+
+      /* Hero - stack image above text */
+      .hero { min-height: auto; padding: 90px 0 50px; overflow: hidden; }
+      .hero-grid { gap: 24px; }
+      .hero-image-wrap { order: -1; display: flex; justify-content: center; }
+      .hero-image-frame {
+        width: 220px;
+        height: 270px;
+        border-radius: 140px 140px 70px 70px;
+        margin: 0 auto;
+      }
+      .hero-badge, .hero-badge2 { display: none; }
+      .hero-label { margin-bottom: 16px; font-size: 10px; }
+      .hero-tagline { font-size: 1rem; margin-bottom: 16px; }
+      .hero-text { font-size: .9rem; margin: 0 auto 24px; line-height: 1.7; max-width: 100%; }
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        margin-bottom: 28px;
+      }
+      .hero-actions .btn { width: 100%; justify-content: center; padding: 14px 20px; }
+      .hero-stats {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 14px 16px;
+        justify-content: center;
+      }
+      .stat { flex: 1; min-width: 65px; text-align: center; }
+      .stat-num { font-size: 1.4rem; }
+      .stat-label { font-size: .6rem; letter-spacing: .05em; }
       .stat-divider { display: none; }
-      .stat { flex: 1; min-width: 70px; }
-      .hero-text { font-size: .95rem; margin-bottom: 28px; }
-      .hero-actions { flex-direction: column; align-items: center; }
-      .hero-actions .btn { width: 100%; justify-content: center; }
-      .about-grid { gap: 32px; }
-      .about-image-main { height: 320px; }
-      .about-image-accent { width: 120px; height: 120px; bottom: -16px; right: -16px; }
-      .about-years { top: 16px; left: -10px; padding: 14px 16px; }
-      .about-years strong { font-size: 2rem; }
-      .services-grid { grid-template-columns: 1fr; }
-      .service-card { padding: 28px 22px; }
-      .why-grid { gap: 32px; }
-      .why-item { flex-direction: column; align-items: center; text-align: center; padding: 20px 16px; }
-      .why-num { margin-bottom: 8px; }
-      .process-steps { flex-direction: column; gap: 20px; }
+
+      /* About */
+      .about-grid { gap: 28px; }
+      .about-image-wrap { order: -1; }
+      .about-image-main { height: 280px; }
+      .about-image-accent { width: 100px; height: 100px; bottom: -12px; right: -12px; border-width: 4px; }
+      .about-years { top: 12px; left: -8px; padding: 12px 14px; }
+      .about-years strong { font-size: 1.8rem; }
+      .about-years span { font-size: .65rem; }
+
+      /* Services */
+      .services-grid { grid-template-columns: 1fr; gap: 16px; }
+      .service-card { padding: 24px 20px; }
+
+      /* Why Us */
+      .why-grid { gap: 24px; }
+      .why-list { gap: 16px; }
+      .why-item { flex-direction: column; align-items: center; text-align: center; padding: 18px 16px; gap: 12px; }
+      .why-num { margin-bottom: 0; }
+      .why-item h4 { font-size: .95rem; }
+      .why-item p { font-size: .82rem; }
+
+      /* Process */
+      .process-steps { flex-direction: column; gap: 16px; }
       .process-steps::before { display: none; }
       .process-step { padding: 0; }
-      .testimonials-grid { grid-template-columns: 1fr; }
-      .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 150px); }
+
+      /* Testimonials */
+      .testimonials-grid { grid-template-columns: 1fr; gap: 16px; }
+
+      /* Gallery */
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 140px); gap: 12px; }
       .gallery-item--tall { grid-row: span 1; }
-      .contact-grid { gap: 32px; }
-      .contact-form { padding: 28px 20px; }
-      .form-row { grid-template-columns: 1fr; }
-      .footer-grid { grid-template-columns: 1fr; gap: 28px; text-align: center; }
+
+      /* Contact */
+      .contact-grid { gap: 28px; }
+      .contact-form { padding: 24px 18px; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+
+      /* Footer */
+      .footer-grid { grid-template-columns: 1fr; gap: 24px; text-align: center; }
       .footer-col ul { padding: 0; }
       .footer-brand .social-row { justify-content: center; }
       .footer-bottom { text-align: center; }
+
+      /* Floating */
       .float-cta { bottom: 16px; right: 16px; }
       .float-btn { width: 48px; height: 48px; }
       .back-top { bottom: 16px; right: 16px; width: 40px; height: 40px; }
+
+      /* Marquee */
+      .marquee-section { padding: 14px 0; }
     }
+
+    /* ─── SMALL MOBILE (iPhone SE / narrow) ───────── */
     @media (max-width: 480px) {
-      .section { padding: 48px 0; }
-      .container { padding: 0 14px; }
-      h1 { font-size: 2rem; }
-      h2 { font-size: 1.4rem; }
-      .hero { padding: 90px 0 40px; }
-      .hero-image-frame { width: 200px; height: 250px; border-radius: 130px 130px 65px 65px; }
-      .hero-tagline { font-size: 1rem; }
-      .hero-text { font-size: .88rem; }
-      .hero-stats { gap: 10px; padding: 12px 14px; }
-      .stat-num { font-size: 1.3rem; }
-      .btn { padding: 14px 24px; font-size: .85rem; }
-      .about-image-main { height: 260px; }
-      .about-image-accent { width: 100px; height: 100px; }
-      .about-years strong { font-size: 1.6rem; }
-      .about-years span { font-size: .65rem; }
-      .service-card { padding: 22px 18px; }
-      .service-icon { width: 50px; height: 50px; }
-      .gallery-grid { grid-template-columns: 1fr; grid-template-rows: repeat(4, 160px); }
-      .contact-form { padding: 22px 16px; }
-      .nav-logo-name { font-size: 1.1rem; }
-      .nav-logo-sub { font-size: .6rem; }
+      .section { padding: 40px 0; }
+      .container { padding: 0 16px; }
+      h1 { font-size: 1.75rem; line-height: 1.2; }
+      h2 { font-size: 1.35rem; line-height: 1.25; }
+      .lead { font-size: .95rem; }
+
+      .hero { padding: 80px 0 36px; }
+      .hero-image-frame { width: 180px; height: 220px; border-radius: 120px 120px 60px 60px; }
+      .hero-label { font-size: 9px; margin-bottom: 12px; }
+      .hero-tagline { font-size: .9rem; margin-bottom: 12px; }
+      .hero-text { font-size: .85rem; margin-bottom: 20px; }
+      .hero-actions .btn { padding: 13px 18px; font-size: .82rem; }
+      .hero-stats { padding: 12px 14px; gap: 8px; }
+      .stat-num { font-size: 1.2rem; }
+      .stat-label { font-size: .58rem; }
+
+      .about-image-main { height: 240px; }
+      .about-image-accent { width: 80px; height: 80px; }
+      .about-years { padding: 10px 12px; }
+      .about-years strong { font-size: 1.5rem; }
+
+      .service-card { padding: 20px 16px; }
+      .service-icon { width: 46px; height: 46px; }
+      .service-card h3 { font-size: 1.05rem; }
+
+      .gallery-grid { grid-template-columns: 1fr; grid-template-rows: repeat(4, 150px); }
+
+      .contact-form { padding: 20px 14px; }
+      .nav-logo-name { font-size: 1rem; }
+      .nav-logo-sub { font-size: .58rem; }
     }
   </style>
+</head>
 </head>
 <body>
 
